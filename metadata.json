@@ -1,0 +1,6 @@
+{
+  "name": "Practical Exercise 4: JavaScript Interactivity",
+  "description": "An interactive web lab demonstrating 12 foundational JavaScript DOM, event, form, and media interactivity exercises with separated HTML, CSS, and JS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

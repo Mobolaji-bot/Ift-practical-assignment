@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  transition: background-color 0.25s ease;
+}
+
+.exercise-card {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+}
+
+.mouse-box {
+  border: 2px dashed #9ca3af;
+  background-color: #f9fafb;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.mouse-box.is-hovered {
+  background-color: #dbeafe;
+  border-color: #2563eb;
+}
+
+.mouse-box.is-pressed {
+  background-color: #bfdbfe;
+  border-color: #1d4ed8;
+}

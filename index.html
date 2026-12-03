@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practical Exercise 4: Basic JavaScript Interactivity</title>
+    <meta
+      name="description"
+      content="Practical Exercise 4 demonstrating 12 basic JavaScript interactivity tasks using HTML, Tailwind CSS, and separated JavaScript files."
+    />
+    <meta property="og:title" content="Practical Exercise 4: Basic JavaScript Interactivity" />
+    <meta
+      property="og:description"
+      content="Practical Exercise 4 demonstrating 12 basic JavaScript interactivity tasks using HTML, Tailwind CSS, and separated JavaScript files."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/src/css/styles.css" />
+  </head>
+  <body class="min-h-screen py-8 px-4">
+    <div class="mx-auto max-w-4xl space-y-6">
+      <!-- Simple Header -->
+      <header class="exercise-card flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold text-gray-900">
+            Practical Exercise 4: Basic JavaScript Interactivity
+          </h1>
+          <p class="mt-1 text-sm text-gray-600">
+            Aim: Introduce simple ways of making webpages interactive using JavaScript.
+          </p>
+        </div>
+        <button
+          id="reset-page-btn"
+          type="button"
+          class="rounded bg-gray-200 px-3.5 py-2 text-sm font-medium text-gray-800 hover:bg-gray-300"
+        >
+          Reset All
+        </button>
+      </header>
+
+      <!-- Exercises Grid -->
+      <main class="grid gap-5 md:grid-cols-2">
+        <!-- 1. Respond to button clicks -->
+        <section class="exercise-card space-y-3">
+          <h2 class="text-lg font-semibold text-gray-900">1. Respond to Button Clicks</h2>
+          <p class="text-sm text-gray-600">Click the button to run a JavaScript click handler.</p>
+          <div class="flex items-center gap-3">
+            <button
+              id="btn-click"
+              type="button"
+              class="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+            >
+              Click Me
+            </button>
+            <span class="text-sm text-gray-700">
+              Clicks: <strong id="click-count">0</strong>
+            </span>
+          </div>
+        </section>
+
+        <!-- 2. Display messages using JavaScript -->
+        <section class="exercise-card space-y-3">
+          <h2 class="text-lg font-semibold text-gray-900">2. Display Messages Using JavaScript</h2>
+          <p class="text-sm text-gray-600">Press a button to show a message on the page.</p>
+          <div class="flex flex-wrap gap-2">
+            <button
+              id="btn-show-msg"
+              type="button"
+              class="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+            >
+              Show Message
+            </button>
+            <button
+              id="btn-clear-msg"
+              type="button"
+              class="rounded bg-gray-200 px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-300"
+            >
+              Clear
+            </button>
+          </div>
+          <p id="msg-output" class="rounded bg-gray-100 p-2.5 text-sm text-gray-700">
+            Message will appear here.
+          </p>
+        </section>
+
+        <!-- 3. Change text displayed on a webpage -->
+        <section class="exercise-card space-y-3">
+          <h2 class="text-lg font-semibold text-gray-900">3. Change Text Displayed on a Webpage</h2>
+          <p id="changeable-text" class="rounded bg-gray-100 p-2.5 text-sm text-gray-800">
+            This is the original paragraph text.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button
+              id="btn-change-text"
+              type="button"
+              class="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+            >
+              Change Text
+            </button>
+            <button
+              id="btn-reset-text"
+              type="button"
+              class="rounded bg-gray-200 px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-300"
+            >
+              Original Text
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. Change the background colour of a webpage -->
+        <section class="exercise-card space-y-3">
+          <h2 class="text-lg font-semibold text-gray-900">4. Change Webpage Background Colour</h2>
+          <p class="text-sm text-gray-600">Select a colour to change the page background.</p>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-color="#f3f4f6"
+              class="bg-btn rounded border border-gray-300 bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-800 hover:bg-gray-200"
+            >
+              Default Gray
+            </button>
+            <button
+              type="button"
+              data-color="#dbeafe"
+              class="bg-btn rounded border border-blue-300 bg-blue-100 px-3 py-1.5 text-xs font-medium text-blue-900 hover:bg-blue-200"
+            >
+              Light Blue
+            </button>
+            <button
+              type="button"
+              data-color="#dcfce7"
+              class="bg-btn rounded border border-green-300 bg-green-100 px-3 py-1.5 text-xs font-medium text-green-900 hover:bg-green-200"
+            >
+              Light Green
+            </button>
+            <button
+              type="button"
+              data-color="#fef9c3"
+              class="bg-btn rounded border border-yellow-300 bg-yellow-100 px-3 py-1.5 text-xs font-medium text-yellow-900 hover:bg-yellow-200"
+            >
+              Light Yellow
+            </button>
+          </div>
+          <p class="text-xs text-gray-600">
+            Current background: <span id="bg-label" class="font-medium">#f3f4f6</span>
+          </p>
+        </section>
+
+        <!-- 5. Show and hide webpage content -->
+        <section class="exercise-card space-y-3">
+          <h2 class="text-lg font-semibold text-gray-900">5. Show and Hide Webpage Content</h2>
+          <button
+            id="btn-toggle-content"
+            type="button"
+            class="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+          >
+            Show Content
+          </button>
+          <div id="hidden-box" class="hidden rounded border border-blue-200 bg-blue-50 p-3 text-sm text-gray-800">
+            This content was hidden and is now visible using JavaScript!
+          </div>
+        </section>
+
+        <!-- 6. Display and hide passwords -->
+        <section class="exercise-card space-y-3">
+          <h2 class="text-lg font-semibold text-gray-900">6. Display and Hide Passwords</h2>
+          <div>
+            <label for="password-field" class="block text-sm font-medium text-gray-700">Password</label>
+            <div class="mt-1 flex gap-2">
+              <input
+                id="password-field"
+                type="password"
+                value="Student123"
+                class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+              />
+              <button
+                id="btn-toggle-password"
+                type="button"
+                class="rounded bg-gray-200 px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-300 whitespace-nowrap"
+              >
+                Show
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Respond to mouse events -->
+        <section class="exercise-card space-y-3">
+          <h2 class="text-lg font-semibold text-gray-900">7. Respond to Mouse Events</h2>
+          <div
+            id="mouse-area"
+            class="mouse-box flex h-24 items-center justify-center rounded p-4 text-center text-sm font-medium text-gray-700 select-none"
+          >
+            Move your mouse over or click this box
+          </div>
+        </section>
+
+        <!-- 8. Retrieve information entered into text boxes -->
+        <section class="exercise-card space-y-3">
+          <h2 class="text-lg font-semibold text-gray-900">8. Retrieve Text Box Information</h2>
+          <div class="flex gap-2">
+            <label for="name-input" class="sr-only">Enter your name</label>
+            <input
+              id="name-input"
+              type="text"
+              placeholder="Enter your name..."
+              class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+            />
+            <button
+              id="btn-read-name"
+              type="button"
+              class="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 whitespace-nowrap"
+            >
+              Submit
+            </button>
+          </div>
+          <p id="name-output" class="text-sm text-gray-700">
+            Your entered text will appear here.
+          </p>
+        </section>
+
+        <!-- 9. Display selected options from drop-down lists -->
+        <section class="exercise-card space-y-3">
+          <h2 class="text-lg font-semibold text-gray-900">9. Display Selected Drop-Down Option</h2>
+          <div>
+            <label for="course-select" class="block text-sm font-medium text-gray-700">Choose a topic:</label>
+            <select
+              id="course-select"
+              class="mt-1 w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+            >
+              <option value="">-- Select an option --</option>
+              <option value="HTML">HTML Structure</option>
+              <option value="CSS">CSS &amp; Tailwind Styling</option>
+              <option value="JavaScript">JavaScript Interactivity</option>
+              <option value="DOM">DOM Manipulation</option>
+            </select>
+          </div>
+          <p id="select-output" class="text-sm text-gray-700">
+            Selected option: None
+          </p>
+        </section>
+
+        <!-- 10. Validate simple form entries -->
+        <section class="exercise-card space-y-3">
+          <h2 class="text-lg font-semibold text-gray-900">10. Validate Simple Form Entries</h2>
+          <form id="validation-form" novalidate class="space-y-2.5">
+            <div>
+              <label for="form-username" class="block text-xs font-medium text-gray-700">Name</label>
+              <input
+                id="form-username"
+                type="text"
+                placeholder="Your name"
+                class="mt-1 w-full rounded border border-gray-300 px-3 py-1.5 text-sm focus:border-blue-600 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="form-email" class="block text-xs font-medium text-gray-700">Email</label>
+              <input
+                id="form-email"
+                type="email"
+                placeholder="student@example.com"
+                class="mt-1 w-full rounded border border-gray-300 px-3 py-1.5 text-sm focus:border-blue-600 focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              class="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+            >
+              Validate Form
+            </button>
+          </form>
+          <p id="form-feedback" class="text-sm"></p>
+        </section>
+
+        <!-- 11. Display information dynamically without reloading the webpage -->
+        <section class="exercise-card space-y-3">
+          <h2 class="text-lg font-semibold text-gray-900">11. Dynamic Content Without Reloading</h2>
+          <form id="dynamic-form" class="flex gap-2">
+            <label for="task-input" class="sr-only">New item</label>
+            <input
+              id="task-input"
+              type="text"
+              placeholder="Type an item to add..."
+              class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 whitespace-nowrap"
+            >
+              Add
+            </button>
+          </form>
+          <ul id="dynamic-list" class="list-disc space-y-1 pl-5 text-sm text-gray-700">
+            <li>Sample dynamic item</li>
+          </ul>
+        </section>
+
+        <!-- 12. Create a simple image-changing interaction -->
+        <section class="exercise-card space-y-3">
+          <h2 class="text-lg font-semibold text-gray-900">12. Simple Image-Changing Interaction</h2>
+          <div class="overflow-hidden rounded border border-gray-300 bg-gray-100">
+            <img
+              id="gallery-img"
+              src="/src/assets/images/lab_botanical_study_1796260257205.jpg"
+              alt="Botanical glass conservatory with ferns"
+              referrerpolicy="no-referrer"
+              class="h-44 w-full object-cover"
+            />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="gallery-caption" class="text-sm font-medium text-gray-700">
+              Image 1: Botanical Conservatory
+            </span>
+            <div class="flex gap-2">
+              <button
+                id="btn-prev-img"
+                type="button"
+                class="rounded bg-gray-200 px-3 py-1.5 text-sm font-medium text-gray-800 hover:bg-gray-300"
+              >
+                Previous
+              </button>
+              <button
+                id="btn-next-img"
+                type="button"
+                class="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>
